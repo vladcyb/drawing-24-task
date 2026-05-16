@@ -42,6 +42,7 @@ export const Form = ({ className }: Props) => {
         formState={formState}
         name="password"
         placeholder="Пароль"
+        type="password"
       />
       <Phone control={control} formState={formState} />
       <Inn control={control} formState={formState} />

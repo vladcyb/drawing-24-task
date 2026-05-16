@@ -1,4 +1,4 @@
-import { Form as AntdForm, Input, type InputRef } from 'antd'
+import { Form as AntdForm, Input, type InputProps, type InputRef } from 'antd'
 import {
   Controller,
   type Control,
@@ -15,6 +15,7 @@ type Props = {
   normalize?: (value: string) => string
   ref?: React.RefObject<InputRef | null>
   maxLength?: number
+  type?: 'text' | 'password'
 } & Pick<ControllerProps<FormType>, 'rules'>
 
 export const FormInput = ({
@@ -26,6 +27,7 @@ export const FormInput = ({
   ref,
   normalize,
   maxLength,
+  type = 'text',
 }: Props) => {
   const errorMessage = formState.errors[name]?.message
 
@@ -52,6 +54,7 @@ export const FormInput = ({
               }}
               ref={ref}
               maxLength={maxLength}
+              type={type}
             />
           )
         }}
