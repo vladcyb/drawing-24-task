@@ -15,5 +15,8 @@ export const Inn = ({ control, formState }: Props) => (
     name="inn"
     placeholder="ИНН"
     maxLength={12}
+    normalize={(value) => {
+      return value.replace(/\D+/g, '')
+    }}
   />
 )
