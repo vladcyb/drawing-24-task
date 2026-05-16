@@ -16,8 +16,15 @@ type Props = {
 export const Form = ({ className }: Props) => {
   const { handleSubmit, control, formState } = useRegisterForm()
 
+  const normalizeData = (data: FormType) => {
+    return {
+      ...data,
+      phone: data.phone.replace(/\D+/g, ''),
+    }
+  }
+
   const onSubmit = (data: FormType) => {
-    console.log(data)
+    console.log(normalizeData(data))
   }
 
   return (
@@ -46,7 +53,12 @@ export const Form = ({ className }: Props) => {
       />
       <Phone control={control} formState={formState} />
       <Inn control={control} formState={formState} />
-      <Button type="primary" htmlType="submit" block>
+      <Button
+        type="primary"
+        htmlType="submit"
+        block
+        disabled={Object.keys(formState.errors).length > 0}
+      >
         Присоединиться
       </Button>
     </form>
