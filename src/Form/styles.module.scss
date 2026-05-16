@@ -1,0 +1,7 @@
+.form {
+  width: 400px;
+
+  :global(.ant-input) {
+    font-size: 16px;
+  }
+}
