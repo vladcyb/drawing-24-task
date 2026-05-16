@@ -30,27 +30,18 @@ export const Form = ({ className }: Props) => {
         formState={formState}
         name="name"
         placeholder="Имя контактного лица"
-        rules={{ required: 'Поле обязательно для заполнения' }}
       />
       <FormInput
         control={control}
         formState={formState}
         name="email"
         placeholder="Email"
-        rules={{ required: 'Поле обязательно для заполнения' }}
       />
       <FormInput
         control={control}
         formState={formState}
         name="password"
         placeholder="Пароль"
-        rules={{
-          required: 'Поле обязательно для заполнения',
-          minLength: {
-            value: 8,
-            message: 'Пароль должен быть не менее 8 символов',
-          },
-        }}
       />
       <Phone control={control} formState={formState} />
       <Inn control={control} formState={formState} />

@@ -14,15 +14,6 @@ export const Inn = ({ control, formState }: Props) => (
     formState={formState}
     name="inn"
     placeholder="ИНН"
-    rules={{
-      required: 'Поле обязательно для заполнения',
-      validate: (value) => {
-        if (value.length !== 10 && value.length !== 12) {
-          return 'ИНН должен состоять из 10-ти или 12-ти цифр'
-        }
-        return true
-      },
-    }}
     maxLength={12}
   />
 )

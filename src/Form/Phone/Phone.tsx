@@ -20,16 +20,6 @@ export const Phone = ({ control, formState }: Props) => {
       ref={inputRef}
       name="phone"
       placeholder="Телефон"
-      rules={{
-        required: 'Поле обязательно для заполнения',
-        validate: (value) => {
-          if (value.replace(/\D+/g, '').length !== 11) {
-            return 'Введите телефон полностью'
-          }
-
-          return true
-        },
-      }}
       normalize={(value) => {
         const phone = value.replace(/\D+/g, '').replace(/^8/, '7')
 
