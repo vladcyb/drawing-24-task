@@ -1,6 +1,5 @@
-import { Button } from 'antd'
 import clsx from 'clsx'
-import { useWatch } from 'react-hook-form'
+import { Button } from 'antd'
 
 import { useRegisterForm } from './useRegisterForm'
 import { FormInput } from './FormInput'
@@ -17,7 +16,7 @@ type Props = {
 
 export const Form = ({ className }: Props) => {
   const {
-    rhfForm: { handleSubmit, control, formState },
+    rhfForm: { handleSubmit, control, formState, getValues },
     getInnError,
     companyStore,
   } = useRegisterForm()
@@ -29,13 +28,11 @@ export const Form = ({ className }: Props) => {
     }
   }
 
-  const inn = useWatch({ control, name: 'inn' })
-
   const onSubmit = (data: FormType) => {
     if (
       getInnError() ||
       companyStore?.pending ||
-      !isDataReady(companyStore, inn)
+      !isDataReady(companyStore, getValues('inn'))
     ) {
       return
     }
