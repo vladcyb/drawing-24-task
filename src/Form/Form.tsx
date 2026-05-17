@@ -1,9 +1,9 @@
 import clsx from 'clsx'
-import { Button, Checkbox, Form as AntdForm, message } from 'antd'
-import { Controller } from 'react-hook-form'
+import { Button, message } from 'antd'
 
 import { useRegisterForm } from './useRegisterForm'
 import { FormInput } from '../shared/components/FormInput'
+import { FormCheckbox } from '../shared/components/FormCheckbox'
 import { Phone } from './Phone'
 import { Inn } from './Inn'
 import type { FormType } from './types'
@@ -84,26 +84,9 @@ export const Form = ({ className }: Props) => {
       >
         Присоединиться
       </Button>
-      <AntdForm.Item
-        help={formState.errors['policy']?.message}
-        validateStatus={
-          formState.errors['policy']?.message ? 'error' : 'success'
-        }
-      >
-        <Controller
-          control={control}
-          name="policy"
-          render={({ field: { value, ...field } }) => (
-            <Checkbox
-              className={styles.policyCheckbox}
-              {...field}
-              checked={value}
-            >
-              Я принимаю политику
-            </Checkbox>
-          )}
-        />
-      </AntdForm.Item>
+      <FormCheckbox control={control} formState={formState} name="policy">
+        Я принимаю условия
+      </FormCheckbox>
     </form>
   )
 }
