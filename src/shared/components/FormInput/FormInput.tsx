@@ -4,23 +4,22 @@ import {
   type Control,
   type ControllerProps,
   type FormState,
+  type Path,
 } from 'react-hook-form'
 
-import type { FormType } from '../types'
-
-type Props = {
-  control: Control<FormType>
-  formState: FormState<FormType>
-  name: keyof FormType
+type Props<T extends Record<string, unknown>> = {
+  control: Control<T>
+  formState: FormState<T>
+  name: Path<T>
   placeholder: string
   normalize?: (value: string) => string
   ref?: React.RefObject<InputRef | null>
   maxLength?: number
   type?: 'text' | 'password'
   errorMessage?: string | null
-} & Pick<ControllerProps<FormType>, 'rules'>
+} & Pick<ControllerProps<T>, 'rules'>
 
-export const FormInput = ({
+export const FormInput = <T extends Record<string, unknown>>({
   control,
   formState,
   name,
@@ -31,8 +30,9 @@ export const FormInput = ({
   maxLength,
   type = 'text',
   ...props
-}: Props) => {
-  const errorMessage = formState.errors[name]?.message ?? props.errorMessage
+}: Props<T>) => {
+  const errorMessage =
+    (formState.errors[name]?.message as string | null) ?? props.errorMessage
 
   return (
     <AntdForm.Item

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import type { Control, FormState } from 'react-hook-form'
 
 import type { FormType } from '../types'
-import { FormInput } from '../FormInput'
+import { FormInput } from '../../shared/components/FormInput'
 
 type Props = {
   control: Control<FormType>

@@ -3,7 +3,7 @@ import { Button, Checkbox, Form as AntdForm, message } from 'antd'
 import { Controller } from 'react-hook-form'
 
 import { useRegisterForm } from './useRegisterForm'
-import { FormInput } from './FormInput'
+import { FormInput } from '../shared/components/FormInput'
 import { Phone } from './Phone'
 import { Inn } from './Inn'
 import type { FormType } from './types'

@@ -5,7 +5,7 @@ import { useDebounce } from 'use-debounce'
 import { useUnit } from 'effector-react'
 import { Spin } from 'antd'
 
-import { FormInput } from '../FormInput'
+import { FormInput } from '../../shared/components/FormInput'
 import type { FormType } from '../types'
 import { $companyStore, getCompanyDataFx } from '../companyStore'
 
