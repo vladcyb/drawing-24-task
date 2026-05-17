@@ -93,13 +93,15 @@ export const Form = ({ className }: Props) => {
         <Controller
           control={control}
           name="policy"
-          render={({ field }) => {
-            return (
-              <Checkbox className={styles.policyCheckbox} {...field}>
-                Я принимаю политику
-              </Checkbox>
-            )
-          }}
+          render={({ field: { value, ...field } }) => (
+            <Checkbox
+              className={styles.policyCheckbox}
+              {...field}
+              checked={value}
+            >
+              Я принимаю политику
+            </Checkbox>
+          )}
         />
       </AntdForm.Item>
     </form>
