@@ -20,6 +20,7 @@ export const Phone = ({ control, formState }: Props) => {
       ref={inputRef}
       name="phone"
       placeholder="Телефон"
+      inputMode="numeric"
       normalize={(value) => {
         const phone = value.replace(/\D+/g, '').replace(/^8/, '7')
 

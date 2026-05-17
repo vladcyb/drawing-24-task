@@ -16,6 +16,7 @@ type Props<T extends Record<string, unknown>> = {
   ref?: React.RefObject<InputRef | null>
   maxLength?: number
   type?: 'text' | 'password'
+  inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode']
   errorMessage?: string | null
 } & Pick<ControllerProps<T>, 'rules'>
 
@@ -29,6 +30,7 @@ export const FormInput = <T extends Record<string, unknown>>({
   normalize,
   maxLength,
   type = 'text',
+  inputMode,
   ...props
 }: Props<T>) => {
   const errorMessage =
@@ -60,6 +62,7 @@ export const FormInput = <T extends Record<string, unknown>>({
               ref={ref}
               maxLength={maxLength}
               type={type}
+              inputMode={inputMode}
             />
           )
         }}

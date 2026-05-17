@@ -40,6 +40,7 @@ export const Inn = ({ control, formState, getError }: Props) => {
         formState={formState}
         name="inn"
         placeholder="ИНН"
+        inputMode="numeric"
         maxLength={12}
         normalize={(value) => {
           return value.replace(/\D+/g, '')
