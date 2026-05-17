@@ -27,7 +27,7 @@ export const Inn = ({ control, formState }: Props) => {
   ])
 
   useEffect(() => {
-    if (debouncedInn.length > 9) {
+    if (debouncedInn.length === 10 || debouncedInn.length === 12) {
       getCompanyData(debouncedInn)
     }
   }, [debouncedInn, getCompanyData])

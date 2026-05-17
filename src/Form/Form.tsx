@@ -28,7 +28,7 @@ export const Form = ({ className }: Props) => {
   }
 
   const onSubmit = (data: FormType) => {
-    console.log({
+    console.table({
       ...normalizeData(data),
       ...companyStore.data,
     })
