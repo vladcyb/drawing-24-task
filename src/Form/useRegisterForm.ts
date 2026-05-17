@@ -56,6 +56,8 @@ export const useRegisterForm = () => {
     if (!companyStore?.data && isInnDirty) {
       return 'Компания не найдена'
     }
+
+    return null
   }
 
   return { rhfForm, getInnError, companyStore }
