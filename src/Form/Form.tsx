@@ -17,7 +17,7 @@ type Props = {
 
 export const Form = ({ className }: Props) => {
   const {
-    rhfForm: { handleSubmit, control, formState, getValues },
+    rhf: { handleSubmit, control, formState, getValues },
     getInnError,
     companyStore,
   } = useRegisterForm()

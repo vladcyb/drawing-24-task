@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useUnit } from 'effector-react'
@@ -28,7 +28,7 @@ const schema = z.object({
 export const useRegisterForm = () => {
   const companyStore = useUnit($companyStore)
 
-  const rhfForm = useForm<FormType>({
+  const rhf = useForm<FormType>({
     defaultValues: {
       name: '',
       email: '',
@@ -40,11 +40,13 @@ export const useRegisterForm = () => {
     resolver: zodResolver(schema),
   })
 
-  const {
-    dirtyFields: { inn: isInnDirty },
-  } = rhfForm.formState
+  const inn = useWatch({ control: rhf.control, name: 'inn' })
 
   const getInnError = () => {
+    if (inn.length < 10) {
+      return null
+    }
+
     if (companyStore?.fail) {
       return 'Ошибка при получении данных'
     }
@@ -53,12 +55,12 @@ export const useRegisterForm = () => {
       return null
     }
 
-    if (!companyStore?.data && isInnDirty) {
+    if (!companyStore?.data) {
       return 'Компания не найдена'
     }
 
     return null
   }
 
-  return { rhfForm, getInnError, companyStore }
+  return { rhf, getInnError, companyStore }
 }
