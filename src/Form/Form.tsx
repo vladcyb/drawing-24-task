@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Button, Checkbox, Form as AntdForm } from 'antd'
+import { Button, Checkbox, Form as AntdForm, message } from 'antd'
 import { Controller } from 'react-hook-form'
 
 import { useRegisterForm } from './useRegisterForm'
@@ -42,6 +42,8 @@ export const Form = ({ className }: Props) => {
       ...normalizeData(data),
       ...companyStore.data,
     })
+
+    message.success('Заявка успешно отправлена')
   }
 
   return (
