@@ -11,6 +11,7 @@ export type DadataPartyResponse = {
       kpp: string
       ogrn: string
       okved: string
+      inn: string
     }
   }>
 }

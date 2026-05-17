@@ -14,9 +14,10 @@ import styles from './styles.module.scss'
 type Props = {
   control: Control<FormType>
   formState: FormState<FormType>
+  getError: () => string | null
 }
 
-export const Inn = ({ control, formState }: Props) => {
+export const Inn = ({ control, formState, getError }: Props) => {
   const inn = useWatch({ control, name: 'inn' })
 
   const [debouncedInn] = useDebounce(inn, 200)
@@ -32,16 +33,6 @@ export const Inn = ({ control, formState }: Props) => {
     }
   }, [debouncedInn, getCompanyData])
 
-  const getErrorMessage = () => {
-    if (companyStore?.pending || !companyStore?.fetched) {
-      return null
-    }
-
-    if (!companyStore?.data && formState.dirtyFields.inn) {
-      return 'Компания не найдена'
-    }
-  }
-
   return (
     <div className={styles.inn}>
       <FormInput
@@ -53,7 +44,7 @@ export const Inn = ({ control, formState }: Props) => {
         normalize={(value) => {
           return value.replace(/\D+/g, '')
         }}
-        errorMessage={getErrorMessage()}
+        errorMessage={getError()}
       />
       <Spin
         className={clsx(

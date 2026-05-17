@@ -1,8 +1,10 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useUnit } from 'effector-react'
 
 import type { FormType } from './types'
+import { $companyStore } from './companyStore'
 
 const schema = z.object({
   name: z.string().min(1, 'Поле обязательно для заполнения'),
@@ -22,8 +24,10 @@ const schema = z.object({
     ),
 })
 
-export const useRegisterForm = () =>
-  useForm<FormType>({
+export const useRegisterForm = () => {
+  const companyStore = useUnit($companyStore)
+
+  const rhfForm = useForm<FormType>({
     defaultValues: {
       name: '',
       email: '',
@@ -33,3 +37,24 @@ export const useRegisterForm = () =>
     },
     resolver: zodResolver(schema),
   })
+
+  const {
+    dirtyFields: { inn: isInnDirty },
+  } = rhfForm.formState
+
+  const getInnError = () => {
+    if (companyStore?.fail) {
+      return 'Ошибка при получении данных'
+    }
+
+    if (!companyStore?.fetched) {
+      return null
+    }
+
+    if (!companyStore?.data && isInnDirty) {
+      return 'Компания не найдена'
+    }
+  }
+
+  return { rhfForm, getInnError, companyStore }
+}

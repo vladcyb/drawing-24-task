@@ -1,13 +1,13 @@
 import { Button } from 'antd'
 import clsx from 'clsx'
-import { useUnit } from 'effector-react'
+import { useWatch } from 'react-hook-form'
 
 import { useRegisterForm } from './useRegisterForm'
 import { FormInput } from './FormInput'
 import { Phone } from './Phone'
 import { Inn } from './Inn'
-import { $companyStore } from './companyStore'
 import type { FormType } from './types'
+import { isDataReady } from './companyStore'
 
 import styles from './styles.module.scss'
 
@@ -16,9 +16,11 @@ type Props = {
 }
 
 export const Form = ({ className }: Props) => {
-  const { handleSubmit, control, formState } = useRegisterForm()
-
-  const companyStore = useUnit($companyStore)
+  const {
+    rhfForm: { handleSubmit, control, formState },
+    getInnError,
+    companyStore,
+  } = useRegisterForm()
 
   const normalizeData = (data: FormType) => {
     return {
@@ -27,7 +29,17 @@ export const Form = ({ className }: Props) => {
     }
   }
 
+  const inn = useWatch({ control, name: 'inn' })
+
   const onSubmit = (data: FormType) => {
+    if (
+      getInnError() ||
+      companyStore?.pending ||
+      !isDataReady(companyStore, inn)
+    ) {
+      return
+    }
+
     console.table({
       ...normalizeData(data),
       ...companyStore.data,
@@ -59,12 +71,16 @@ export const Form = ({ className }: Props) => {
         type="password"
       />
       <Phone control={control} formState={formState} />
-      <Inn control={control} formState={formState} />
+      <Inn control={control} formState={formState} getError={getInnError} />
       <Button
         type="primary"
         htmlType="submit"
         block
-        disabled={Object.keys(formState.errors).length > 0}
+        disabled={
+          Object.keys(formState.errors).length > 0 ||
+          Boolean(getInnError()) ||
+          companyStore?.pending
+        }
       >
         Присоединиться
       </Button>

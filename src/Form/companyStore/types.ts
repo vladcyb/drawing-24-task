@@ -4,10 +4,12 @@ export type CompanyData = {
   kpp: string
   ogrn: string
   okved: string
+  inn: string
 }
 
 export type CompanyState = {
   pending: boolean
   fetched: boolean
+  fail: boolean
   data?: CompanyData | null
 }
