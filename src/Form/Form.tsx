@@ -1,10 +1,12 @@
 import { Button } from 'antd'
 import clsx from 'clsx'
+import { useUnit } from 'effector-react'
 
 import { useRegisterForm } from './useRegisterForm'
 import { FormInput } from './FormInput'
 import { Phone } from './Phone'
 import { Inn } from './Inn'
+import { $companyStore } from './companyStore'
 import type { FormType } from './types'
 
 import styles from './styles.module.scss'
@@ -16,6 +18,8 @@ type Props = {
 export const Form = ({ className }: Props) => {
   const { handleSubmit, control, formState } = useRegisterForm()
 
+  const companyStore = useUnit($companyStore)
+
   const normalizeData = (data: FormType) => {
     return {
       ...data,
@@ -24,7 +28,10 @@ export const Form = ({ className }: Props) => {
   }
 
   const onSubmit = (data: FormType) => {
-    console.log(normalizeData(data))
+    console.log({
+      ...normalizeData(data),
+      ...companyStore?.data,
+    })
   }
 
   return (

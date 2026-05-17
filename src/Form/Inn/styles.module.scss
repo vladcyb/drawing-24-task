@@ -1,0 +1,13 @@
+.inn {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.spin {
+  opacity: 0 !important;
+}
+
+.spinLoading {
+  opacity: 1 !important;
+}

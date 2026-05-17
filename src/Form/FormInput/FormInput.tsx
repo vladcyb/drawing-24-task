@@ -16,6 +16,7 @@ type Props = {
   ref?: React.RefObject<InputRef | null>
   maxLength?: number
   type?: 'text' | 'password'
+  errorMessage?: string
 } & Pick<ControllerProps<FormType>, 'rules'>
 
 export const FormInput = ({
@@ -28,8 +29,9 @@ export const FormInput = ({
   normalize,
   maxLength,
   type = 'text',
+  ...props
 }: Props) => {
-  const errorMessage = formState.errors[name]?.message
+  const errorMessage = formState.errors[name]?.message ?? props.errorMessage
 
   return (
     <AntdForm.Item
