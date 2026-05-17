@@ -30,7 +30,7 @@ export const Form = ({ className }: Props) => {
   const onSubmit = (data: FormType) => {
     console.log({
       ...normalizeData(data),
-      ...companyStore?.data,
+      ...companyStore.data,
     })
   }
 

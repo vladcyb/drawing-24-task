@@ -1,10 +1,11 @@
-import { Form as AntdForm, Input, type InputProps, type InputRef } from 'antd'
+import { Form as AntdForm, Input, type InputRef } from 'antd'
 import {
   Controller,
   type Control,
   type ControllerProps,
   type FormState,
 } from 'react-hook-form'
+
 import type { FormType } from '../types'
 
 type Props = {
@@ -16,7 +17,7 @@ type Props = {
   ref?: React.RefObject<InputRef | null>
   maxLength?: number
   type?: 'text' | 'password'
-  errorMessage?: string
+  errorMessage?: string | null
 } & Pick<ControllerProps<FormType>, 'rules'>
 
 export const FormInput = ({
