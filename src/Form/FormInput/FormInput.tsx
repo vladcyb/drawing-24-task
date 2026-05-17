@@ -43,10 +43,12 @@ export const FormInput = ({
         control={control}
         name={name}
         render={({ field }) => {
-          const { onChange, ...fieldProps } = field
+          const { onChange, value, ...fieldProps } = field
+
           return (
             <Input
               placeholder={placeholder}
+              value={value as string}
               {...fieldProps}
               onChange={(e) => {
                 if (normalize) {

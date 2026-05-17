@@ -4,4 +4,5 @@ export type FormType = {
   password: string
   phone: string
   inn: string
+  policy: boolean
 }

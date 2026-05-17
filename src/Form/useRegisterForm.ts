@@ -22,6 +22,7 @@ const schema = z.object({
       (value) => value.length === 10 || value.length === 12,
       'ИНН должен состоять из 10-ти или 12-ти цифр'
     ),
+  policy: z.boolean().refine((value) => value, 'Необходимо принять условия'),
 })
 
 export const useRegisterForm = () => {
@@ -34,6 +35,7 @@ export const useRegisterForm = () => {
       password: '',
       phone: '',
       inn: '',
+      policy: false,
     },
     resolver: zodResolver(schema),
   })
